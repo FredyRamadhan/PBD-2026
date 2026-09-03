@@ -25,7 +25,7 @@ CREATE TABLE RUANGAN (
 );
 
 CREATE TABLE KELAS (
-    ID_Kelas VARCHAR(20) PRIMARY KEY,
+    ID_Jadwal VARCHAR(20) PRIMARY KEY,
     Kode_Matkul VARCHAR(20) NOT NULL,
     ID_Dosen VARCHAR(20) NOT NULL,
     ID_Ruang VARCHAR(20) NOT NULL,
@@ -34,17 +34,17 @@ CREATE TABLE KELAS (
     Jam_Mulai TIME NOT NULL,
     Jam_Selesai TIME NOT NULL,
     
-    CONSTRAINT fk_jadwal_matkul 
+    CONSTRAINT fk_matkul 
         FOREIGN KEY (Kode_Matkul) 
         REFERENCES MATA_KULIAH(Kode_Matkul)
         ON DELETE RESTRICT ON UPDATE CASCADE,
     
-    CONSTRAINT fk_jadwal_dosen 
+    CONSTRAINT fk_dosen 
         FOREIGN KEY (ID_Dosen) 
         REFERENCES DOSEN(ID_Dosen)
         ON DELETE RESTRICT ON UPDATE CASCADE,
     
-    CONSTRAINT fk_jadwal_ruang 
+    CONSTRAINT fk_ruang 
         FOREIGN KEY (ID_Ruang) 
         REFERENCES RUANGAN(ID_Ruang)
         ON DELETE RESTRICT ON UPDATE CASCADE,
@@ -67,7 +67,7 @@ CREATE TABLE KRS (
         REFERENCES MAHASISWA(NIM)
         ON DELETE CASCADE ON UPDATE CASCADE,
         FOREIGN KEY (ID_Jadwal) 
-        REFERENCES JADWAL_KELAS(ID_Jadwal)
+        REFERENCES KELAS(ID_Jadwal)
         ON DELETE RESTRICT ON UPDATE CASCADE,
     
     CONSTRAINT unique_krs_student_class UNIQUE (NIM, ID_Jadwal)
@@ -76,8 +76,8 @@ CREATE TABLE KRS (
 -- CREATE INDEX idx_krs_nim ON KRS(NIM);
 -- CREATE INDEX idx_krs_jadwal ON KRS(ID_Jadwal);
 -- CREATE INDEX idx_krs_status ON KRS(Status_Validasi);
--- CREATE INDEX idx_jadwal_dosen ON JADWAL_KELAS(ID_Dosen);
--- CREATE INDEX idx_jadwal_matkul ON JADWAL_KELAS(Kode_Matkul);
--- CREATE INDEX idx_jadwal_ruang ON JADWAL_KELAS(ID_Ruang);
--- CREATE INDEX idx_mahasiswa_prodi ON MAHASISWA(ID_Prodi);
--- CREATE INDEX idx_dosen_prodi ON DOSEN(ID_Prodi);
+-- CREATE INDEX idx_dosen KELAS(ID_Dosen);
+-- CREATE INDEX idxmatkul ON KELAS(Kode_Matkul);
+-- CREATE INDEX idx_ruang ON KELAS(ID_Ruang);
+-- CREATE INDEX idx_mahasiswa_nim ON MAHASISWA(NIM);
+-- CREATE INDEX idx_dosen_id ON DOSEN(ID_Dosen);
