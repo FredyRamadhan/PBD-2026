@@ -111,9 +111,9 @@ INSERT INTO kelas (kode_matkul, nama_kelas, id_dosen, id_ruangan, sks, hari, jam
 
 -- 6. Insert Data KRS (Membutuhkan Mahasiswa dan Kelas)
 INSERT INTO krs (nim, smt_tahun_ajaran, kode_matkul, nama_kelas, is_validated) VALUES
-('M0521001', 'Gasal 26/27', 'MK001', 'C', TRUE),
-('M0521002', 'Gasal 26/27', 'MK002', 'C', TRUE),
-('M0522003', 'Genap 26/27', 'MK003', 'A', TRUE),
+('M0521001', 'Gasal 26/27', 'MK001', 'A', TRUE),
+('M0521002', 'Gasal 26/27', 'MK002', 'A', TRUE),
+('M0522003', 'Genap 26/27', 'MK003', 'B', TRUE),
 ('M0522004', 'Gasal 26/27', 'MK004', 'A', TRUE),
 ('M0523005', 'Genap 26/27', 'MK005', 'C', FALSE),
 ('M0523006', 'Gasal 26/27', 'MK006', 'A', TRUE),
