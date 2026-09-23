@@ -44,7 +44,12 @@ CREATE TABLE krs (
     FOREIGN KEY (kode_matkul, nama_kelas) REFERENCES kelas(kode_matkul, nama_kelas) ON DELETE CASCADE
 );
 
+-- ============================================================================================================ --
+-- ============================================================================================================ --
 -- 1. Insert Data ke dalam tabel Mahasiswa
+-- RAFI AKMAL L0125124
+-- ============================================================================================================ --
+-- ============================================================================================================ --
 INSERT INTO mahasiswa (nim, nama_mahasiswa, prodi, angkatan, jml_sks_maks) VALUES
 ('M0521001', 'Rafi Akmal', 'Informatika', 2025, 24),
 ('M0521002', 'Abdillah Jundan Syauqi', 'Informatika', 2025, 24),
@@ -131,3 +136,78 @@ SELECT id_dosen, nama_dosen FROM dosen ORDER BY nama_dosen desc;
 SELECT nim, smt_tahun_ajaran, kode_matkul, nama_kelas FROM krs ORDER BY nama_kelas ASC;
 
 SELECT kode_matkul, id_ruangan, id_dosen from kelas;
+
+-- ============================================================================================================ --
+-- ============================================================================================================ --
+-- 2. update delete 
+-- ABDILLAH JUNDAN SYAUQI L0125031
+-- ============================================================================================================ --
+-- ============================================================================================================ --
+
+-- Query Update
+SELECT * FROM kelas; -- Pengecekan sebelum update
+UPDATE kelas
+SET jam_mulai = '07:30:00', jam_selesai = '10:00:00'
+WHERE jam_mulai = '08:00:00' AND sks = 3;
+SELECT * FROM kelas; -- Pengecekan setelah update
+
+SELECT * FROM ruangan; -- Pengecekan sebelum update
+UPDATE ruangan
+SET nama_ruangan = 'Daring/Online'
+WHERE id_ruangan < 'R003';
+SELECT * FROM ruangan; -- Pengecekan setelah update
+
+SELECT nama_dosen FROM dosen; -- Pengecekan sebelum update
+UPDATE dosen
+SET nama_dosen = 'Nama Orang, M.Si.'
+WHERE id_dosen = 'D004';
+SELECT nama_dosen FROM dosen; -- Pengecekan setelah update
+
+-- Query Delete
+DELETE FROM mahasiswa
+WHERE angkatan = 2022 AND prodi != 'Informatika';
+
+DELETE FROM krs
+WHERE is_validated = FALSE;
+
+DELETE FROM dosen
+WHERE nama_dosen = 'Rafi Akmal, S.Kom, M.Kom.';
+
+-- ============================================================================================================ --
+-- ============================================================================================================ --
+-- 3. functions
+-- FREDY TRI RAMADHAN L0123057
+-- ============================================================================================================ --
+-- ============================================================================================================ --
+
+-- String Functions
+select concat('Kelas ', mk.nama_matkul, ' kelas ', kls.nama_kelas, ' dilaksanakan setiap hari ', kls.hari, ' pukul ', kls.jam_mulai, ' hingga ', kls.jam_selesai) as "Informasi"
+from kelas as kls join mata_kuliah as mk on kls.kode_matkul = mk.kode_matkul;
+
+-- Date Functions
+select concat('Waktu hingga yudisium tersisa',
+age(
+	current_date, 
+	date  '2027-01-15'
+), 
+'lagi') as "Info info";
+
+-- System functions
+select mk.nama_matkul as "Matkul", kls.jam_mulai as "Jam", 
+case
+	when kls.jam_mulai > '13:00:00'::time then 'Nguwantuk'
+	else 'Masih seger'
+end as "Kondisi badan"
+from kelas as kls join mata_kuliah as mk on mk.kode_matkul = kls.kode_matkul;
+
+-- Bebas
+select 
+concat(mk.nama_matkul, '-', kls.nama_kelas) as "Nama Kelas", 
+sks as "SKS",
+case
+	when mk.is_smt_genap = true then 'Genap'
+	else 'Ganjil'
+end as "Semester" 
+	from kelas as kls
+	join mata_kuliah as mk
+	on mk.kode_matkul = kls.kode_matkul;
