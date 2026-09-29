@@ -25,13 +25,14 @@ CREATE TABLE ruangan (
 CREATE TABLE kelas (
     kode_matkul VARCHAR(32) REFERENCES mata_kuliah(kode_matkul) ON DELETE CASCADE,
     nama_kelas VARCHAR(3),
+    is_praktikum boolean not null default false,
     id_dosen VARCHAR(32) REFERENCES dosen(id_dosen) ON DELETE SET NULL,
     id_ruangan VARCHAR(32) REFERENCES ruangan(id_ruangan) ON DELETE SET NULL,
     sks INT NOT NULL CHECK (sks > 0),
     hari VARCHAR(12),
     jam_mulai TIME,
     jam_selesai TIME,
-    PRIMARY KEY (kode_matkul, nama_kelas)
+    PRIMARY KEY (kode_matkul, nama_kelas, is_praktikum)
 );
 
 CREATE TABLE krs (
@@ -41,5 +42,5 @@ CREATE TABLE krs (
     nama_kelas VARCHAR(3),
     is_validated BOOLEAN NOT NULL DEFAULT FALSE,
     PRIMARY KEY (nim, smt_tahun_ajaran, kode_matkul),
-    FOREIGN KEY (kode_matkul, nama_kelas) REFERENCES kelas(kode_matkul, nama_kelas) ON DELETE CASCADE
+    FOREIGN KEY (kode_matkul, nama_kelas, is_praktikum) REFERENCES kelas(kode_matkul, nama_kelas, is_praktikum) ON DELETE CASCADE
 );
