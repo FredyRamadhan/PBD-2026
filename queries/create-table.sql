@@ -32,6 +32,14 @@ CREATE TABLE krs (
     PRIMARY KEY (nim, tahun, is_smt_genap)
 );
 
+
+CREATE TABLE kelas (
+    kode_matkul  VARCHAR(32) REFERENCES mata_kuliah(kode_matkul) ON DELETE CASCADE,
+    nama_kelas   VARCHAR(3)  NOT NULL,
+    id_dosen     VARCHAR(32) REFERENCES dosen(id_dosen) ON DELETE SET NULL,
+    PRIMARY KEY (kode_matkul, nama_kelas)
+);
+
 CREATE TABLE krs_detail (
     nim           VARCHAR(12),
     tahun         INT,
@@ -44,14 +52,6 @@ CREATE TABLE krs_detail (
     FOREIGN KEY (kode_matkul, nama_kelas)
         REFERENCES kelas(kode_matkul, nama_kelas) ON DELETE CASCADE
 );
-
-CREATE TABLE kelas (
-    kode_matkul  VARCHAR(32) REFERENCES mata_kuliah(kode_matkul) ON DELETE CASCADE,
-    nama_kelas   VARCHAR(3)  NOT NULL,
-    id_dosen     VARCHAR(32) REFERENCES dosen(id_dosen) ON DELETE SET NULL,
-    PRIMARY KEY (kode_matkul, nama_kelas)
-);
-
 
 CREATE TABLE class_instance (
     kode_matkul   VARCHAR(32),
