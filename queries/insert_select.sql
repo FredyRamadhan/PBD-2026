@@ -2,7 +2,7 @@
 INSERT INTO mahasiswa (nim, nama_mahasiswa, prodi, angkatan, jml_sks_maks) VALUES
 ('M0521001', 'Rafi Akmal', 'Informatika', 2025, 24),
 ('M0521002', 'Abdillah Jundan Syauqi', 'Informatika', 2025, 24),
-('M0522003', 'Fredy Tri Ramadhan  ', 'Informatika', 2023, 24),
+('M0522003', 'Fredy Tri Ramadhan', 'Informatika', 2023, 24),
 ('M0522004', 'Dewi Maharani', 'Sistem Informasi', 2022, 24),
 ('M0523005', 'Eko Prasetyo', 'Ilmu Komputer', 2023, 20),
 ('M0523006', 'Fajar Nugroho', 'Ilmu Komputer', 2023, 24),
@@ -11,18 +11,18 @@ INSERT INTO mahasiswa (nim, nama_mahasiswa, prodi, angkatan, jml_sks_maks) VALUE
 ('M0521009', 'Iwan False', 'Informatika', 2022, 22),
 ('M0522010', 'Joko Widodo', 'Sistem Informasi', 2022, 24);
 
--- 2. Insert Data ke dalam tabel Mata Kuliah
-INSERT INTO mata_kuliah (kode_matkul, nama_matkul, is_smt_genap) VALUES
-('MK001', 'Basis Data', FALSE),
-('MK002', 'Struktur Data', FALSE),
-('MK003', 'Pemrograman Web', TRUE),
-('MK004', 'Algoritma Pemrograman', FALSE),
-('MK005', 'Jaringan Komputer', TRUE),
-('MK006', 'Sistem Operasi', TRUE),
-('MK007', 'Kecerdasan Buatan', FALSE),
-('MK008', 'Rekayasa Perangkat Lunak', TRUE),
-('MK009', 'Keamanan Siber', FALSE),
-('MK010', 'Kalkulus Dasar', TRUE);
+-- 2. Insert Data ke dalam tabel Mata Kuliah (SKS included here)
+INSERT INTO mata_kuliah (kode_matkul, nama_matkul, sks, is_smt_genap) VALUES
+('MK001', 'Basis Data', 3, FALSE),
+('MK002', 'Struktur Data', 3, FALSE),
+('MK003', 'Pemrograman Web', 3, TRUE),
+('MK004', 'Algoritma Pemrograman', 4, FALSE),
+('MK005', 'Jaringan Komputer', 3, TRUE),
+('MK006', 'Sistem Operasi', 3, TRUE),
+('MK007', 'Kecerdasan Buatan', 3, FALSE),
+('MK008', 'Rekayasa Perangkat Lunak', 3, TRUE),
+('MK009', 'Keamanan Siber', 2, FALSE),
+('MK010', 'Kalkulus Dasar', 3, TRUE);
 
 -- 3. Insert Data ke dalam tabel Dosen
 INSERT INTO dosen (id_dosen, nama_dosen) VALUES
@@ -50,40 +50,69 @@ INSERT INTO ruangan (id_ruangan, nama_ruangan) VALUES
 ('R009', 'Lab Sistem Operasi'),
 ('R010', 'Lab Kecerdasan Buatan');
 
--- 5. Insert Data kedalam tabel Kelas (Membutuhkan Matkul, Dosen, dan Ruangan)
-INSERT INTO kelas (kode_matkul, nama_kelas, id_dosen, id_ruangan, sks, hari, jam_mulai, jam_selesai) VALUES
-('MK001', 'A', 'D001', 'R001', 3, 'Senin', '08:00:00', '10:30:00'),
-('MK002', 'A', 'D002', 'R002', 3, 'Selasa', '13:00:00', '15:30:00'),
-('MK003', 'B', 'D003', 'R003', 3, 'Rabu', '08:00:00', '10:30:00'),
-('MK004', 'A', 'D004', 'R005', 4, 'Kamis', '07:30:00', '11:00:00'),
-('MK005', 'C', 'D005', 'R006', 3, 'Jumat', '14:00:00', '16:30:00'),
-('MK006', 'A', 'D006', 'R007', 3, 'Senin', '13:00:00', '15:30:00'),
-('MK007', 'B', 'D007', 'R008', 3, 'Selasa', '09:00:00', '11:30:00'),
-('MK008', 'A', 'D008', 'R004', 3, 'Rabu', '13:00:00', '15:30:00'),
-('MK009', 'C', 'D009', 'R009', 2, 'Kamis', '14:00:00', '15:40:00'),
-('MK010', 'A', 'D010', 'R010', 3, 'Jumat', '08:00:00', '10:30:00');
+-- 5. Insert Data ke dalam tabel Kelas (Course Section Header)
+INSERT INTO kelas (kode_matkul, nama_kelas, id_dosen) VALUES
+('MK001', 'A', 'D001'),
+('MK002', 'A', 'D002'),
+('MK003', 'B', 'D003'),
+('MK004', 'A', 'D004'),
+('MK005', 'C', 'D005'),
+('MK006', 'A', 'D006'),
+('MK007', 'B', 'D007'),
+('MK008', 'A', 'D008'),
+('MK009', 'C', 'D009'),
+('MK010', 'A', 'D010');
 
--- 6. Insert Data KRS (Membutuhkan Mahasiswa dan Kelas)
-INSERT INTO krs (nim, smt_tahun_ajaran, kode_matkul, nama_kelas, is_validated) VALUES
-('M0521001', 'Gasal 26/27', 'MK001', 'A', TRUE),
-('M0521002', 'Gasal 26/27', 'MK002', 'A', TRUE),
-('M0522003', 'Genap 26/27', 'MK003', 'B', TRUE),
-('M0522004', 'Gasal 26/27', 'MK004', 'A', TRUE),
-('M0523005', 'Genap 26/27', 'MK005', 'C', FALSE),
-('M0523006', 'Gasal 26/27', 'MK006', 'A', TRUE),
-('M0524007', 'Gasal 26/27', 'MK007', 'B', TRUE),
-('M0524008', 'Genap 26/27', 'MK008', 'A', FALSE),
-('M0521009', 'Gasal 26/27', 'MK009', 'C', FALSE),
-('M0522010', 'Genap 26/27', 'MK010', 'A', TRUE);
+-- 6. Insert Data ke dalam tabel Class Instance (Schedules & Rooms)
+INSERT INTO class_instance (kode_matkul, nama_kelas, is_praktikum, hari, jam_mulai, jam_selesai, id_ruangan) VALUES
+('MK001', 'A', FALSE, 'Senin',  '08:00:00', '10:30:00', 'R001'),
+('MK002', 'A', FALSE, 'Selasa', '13:00:00', '15:30:00', 'R002'),
+('MK003', 'B', FALSE, 'Rabu',   '08:00:00', '10:30:00', 'R003'),
+('MK004', 'A', FALSE, 'Kamis',  '07:30:00', '11:00:00', 'R005'),
+('MK005', 'C', FALSE, 'Jumat',  '14:00:00', '16:30:00', 'R006'),
+('MK006', 'A', FALSE, 'Senin',  '13:00:00', '15:30:00', 'R007'),
+('MK007', 'B', FALSE, 'Selasa', '09:00:00', '11:30:00', 'R008'),
+('MK008', 'A', FALSE, 'Rabu',   '13:00:00', '15:30:00', 'R004'),
+('MK009', 'C', FALSE, 'Kamis',  '14:00:00', '15:40:00', 'R009'),
+('MK010', 'A', FALSE, 'Jumat',  '08:00:00', '10:30:00', 'R010');
+
+-- 7. Insert Data KRS Headers
+INSERT INTO krs (nim, tahun, is_smt_genap, is_validated) VALUES
+('M0521001', 2026, FALSE, TRUE),
+('M0521002', 2026, FALSE, TRUE),
+('M0522003', 2026, TRUE,  TRUE),
+('M0522004', 2026, FALSE, TRUE),
+('M0523005', 2026, TRUE,  FALSE),
+('M0523006', 2026, TRUE,  TRUE),
+('M0524007', 2026, FALSE, TRUE),
+('M0524008', 2026, TRUE,  FALSE),
+('M0521009', 2026, FALSE, FALSE),
+('M0522010', 2026, TRUE,  TRUE);
+
+-- 8. Insert Data KRS Detail
+INSERT INTO krs_detail (nim, tahun, is_smt_genap, kode_matkul, nama_kelas) VALUES
+('M0521001', 2026, FALSE, 'MK001', 'A'),
+('M0521002', 2026, FALSE, 'MK002', 'A'),
+('M0522003', 2026, TRUE,  'MK003', 'B'),
+('M0522004', 2026, FALSE, 'MK004', 'A'),
+('M0523005', 2026, TRUE,  'MK005', 'C'),
+('M0523006', 2026, TRUE,  'MK006', 'A'),
+('M0524007', 2026, FALSE, 'MK007', 'B'),
+('M0524008', 2026, TRUE,  'MK008', 'A'),
+('M0521009', 2026, FALSE, 'MK009', 'C'),
+('M0522010', 2026, TRUE,  'MK010', 'A');
 
 
--- Select
+-- 9. Select
+
 SELECT * FROM kelas;
 
 SELECT nim AS "NIM NIM mahasiswa", nama_mahasiswa AS "Mahasigma", prodi, angkatan FROM mahasiswa;
 
-SELECT id_dosen, nama_dosen FROM dosen ORDER BY nama_dosen desc;
+SELECT id_dosen, nama_dosen FROM dosen ORDER BY nama_dosen DESC;
 
-SELECT nim, smt_tahun_ajaran, kode_matkul, nama_kelas FROM krs ORDER BY nama_kelas ASC;
+SELECT nim, tahun, is_smt_genap, kode_matkul, nama_kelas FROM krs_detail ORDER BY nama_kelas ASC;
 
-SELECT kode_matkul, id_ruangan, id_dosen from kelas;
+SELECT kls.kode_matkul, ci.id_ruangan, kls.id_dosen 
+FROM kelas kls
+JOIN class_instance ci ON kls.kode_matkul = ci.kode_matkul AND kls.nama_kelas = ci.nama_kelas;

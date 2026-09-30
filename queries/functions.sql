@@ -1,31 +1,34 @@
--- String Functions
-select concat('Kelas ', mk.nama_matkul, ' kelas ', kls.nama_kelas, ' dilaksanakan setiap hari ', kls.hari, ' pukul ', kls.jam_mulai, ' hingga ', kls.jam_selesai) as "Informasi"
-from kelas as kls join mata_kuliah as mk on kls.kode_matkul = mk.kode_matkul;
+-- String Functions 
+SELECT CONCAT('Kelas ', mk.nama_matkul, ' kelas ', kls.nama_kelas, ' dilaksanakan setiap hari ', ci.hari, ' pukul ', ci.jam_mulai, ' hingga ', ci.jam_selesai) AS "Informasi"
+FROM kelas AS kls
+JOIN mata_kuliah AS mk ON kls.kode_matkul = mk.kode_matkul
+JOIN class_instance AS ci ON kls.kode_matkul = ci.kode_matkul AND kls.nama_kelas = ci.nama_kelas;
 
 -- Date Functions
-select concat('Waktu hingga yudisium tersisa',
-age(
-	current_date, 
-	date  '2027-01-15'
+SELECT CONCAT('Waktu hingga yudisium tersisa ',
+AGE(
+    DATE '2027-01-15',
+    CURRENT_DATE
 ), 
-'lagi') as "Info info";
+' lagi') AS "Info info";
 
 -- System functions
-select mk.nama_matkul as "Matkul", kls.jam_mulai as "Jam", 
-case
-	when kls.jam_mulai > '13:00:00'::time then 'Nguwantuk'
-	else 'Masih seger'
-end as "Kondisi badan"
-from kelas as kls join mata_kuliah as mk on mk.kode_matkul = kls.kode_matkul;
+SELECT mk.nama_matkul AS "Matkul", ci.jam_mulai AS "Jam", 
+CASE
+    WHEN ci.jam_mulai > '13:00:00'::TIME THEN 'Nguwantuk'
+    ELSE 'Masih seger'
+END AS "Kondisi badan"
+FROM kelas AS kls 
+JOIN mata_kuliah AS mk ON mk.kode_matkul = kls.kode_matkul
+JOIN class_instance AS ci ON kls.kode_matkul = ci.kode_matkul AND kls.nama_kelas = ci.nama_kelas;
 
 -- Bebas
-select 
-concat(mk.nama_matkul, '-', kls.nama_kelas) as "Nama Kelas", 
-sks as "SKS",
-case
-	when mk.is_smt_genap = true then 'Genap'
-	else 'Ganjil'
-end as "Semester" 
-	from kelas as kls
-	join mata_kuliah as mk
-	on mk.kode_matkul = kls.kode_matkul;
+SELECT 
+CONCAT(mk.nama_matkul, '-', kls.nama_kelas) AS "Nama Kelas", 
+mk.sks AS "SKS",
+CASE
+    WHEN mk.is_smt_genap = TRUE THEN 'Genap'
+    ELSE 'Ganjil'
+END AS "Semester" 
+FROM kelas AS kls
+JOIN mata_kuliah AS mk ON mk.kode_matkul = kls.kode_matkul;
