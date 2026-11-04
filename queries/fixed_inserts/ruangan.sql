@@ -1,0 +1,10 @@
+insert into "ruangan" ("id_ruangan", "nama_ruangan") values ('R001', 'Lab Komputer Dasar 1');
+insert into "ruangan" ("id_ruangan", "nama_ruangan") values ('R002', 'Lab Komputer Dasar 2');
+insert into "ruangan" ("id_ruangan", "nama_ruangan") values ('R003', 'Lab Jaringan');
+insert into "ruangan" ("id_ruangan", "nama_ruangan") values ('R004', 'Lab Rekayasa Perangkat Lunak');
+insert into "ruangan" ("id_ruangan", "nama_ruangan") values ('R005', 'Ruang Teori A');
+insert into "ruangan" ("id_ruangan", "nama_ruangan") values ('R006', 'Ruang Teori B');
+insert into "ruangan" ("id_ruangan", "nama_ruangan") values ('R007', 'Ruang Teori C');
+insert into "ruangan" ("id_ruangan", "nama_ruangan") values ('R008', 'Auditorium 1');
+insert into "ruangan" ("id_ruangan", "nama_ruangan") values ('R009', 'Lab Sistem Operasi');
+insert into "ruangan" ("id_ruangan", "nama_ruangan") values ('R010', 'Lab Kecerdasan Buatan');

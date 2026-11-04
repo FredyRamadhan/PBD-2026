@@ -1,0 +1,10 @@
+insert into "mata_kuliah" ("kode_matkul", "nama_matkul", "sks", "is_smt_genap") values ('MK001', 'Basis Data', 3, false);
+insert into "mata_kuliah" ("kode_matkul", "nama_matkul", "sks", "is_smt_genap") values ('MK002', 'Struktur Data', 3, false);
+insert into "mata_kuliah" ("kode_matkul", "nama_matkul", "sks", "is_smt_genap") values ('MK003', 'Pemrograman Web', 3, true);
+insert into "mata_kuliah" ("kode_matkul", "nama_matkul", "sks", "is_smt_genap") values ('MK004', 'Algoritma Pemrograman', 4, false);
+insert into "mata_kuliah" ("kode_matkul", "nama_matkul", "sks", "is_smt_genap") values ('MK005', 'Jaringan Komputer', 3, true);
+insert into "mata_kuliah" ("kode_matkul", "nama_matkul", "sks", "is_smt_genap") values ('MK006', 'Sistem Operasi', 3, true);
+insert into "mata_kuliah" ("kode_matkul", "nama_matkul", "sks", "is_smt_genap") values ('MK007', 'Kecerdasan Buatan', 3, false);
+insert into "mata_kuliah" ("kode_matkul", "nama_matkul", "sks", "is_smt_genap") values ('MK008', 'Rekayasa Perangkat Lunak', 3, true);
+insert into "mata_kuliah" ("kode_matkul", "nama_matkul", "sks", "is_smt_genap") values ('MK009', 'Keamanan Siber', 2, false);
+insert into "mata_kuliah" ("kode_matkul", "nama_matkul", "sks", "is_smt_genap") values ('MK010', 'Kalkulus Dasar', 3, true);

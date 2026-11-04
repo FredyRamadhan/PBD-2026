@@ -1,0 +1,10 @@
+insert into "dosen" ("id_dosen", "nama_dosen") values ('D001', 'Dr. Antonius, S.Kom., M.Kom.');
+insert into "dosen" ("id_dosen", "nama_dosen") values ('D002', 'Prof. Budi Rahardjo, Ph.D.');
+insert into "dosen" ("id_dosen", "nama_dosen") values ('D003', 'Cynthia Damayanti, M.T.');
+insert into "dosen" ("id_dosen", "nama_dosen") values ('D004', 'Seseorang, M.Sc.');
+insert into "dosen" ("id_dosen", "nama_dosen") values ('D005', 'Rafi Akmal, S.Kom, M.Kom.');
+insert into "dosen" ("id_dosen", "nama_dosen") values ('D006', 'Fahmi Idris, S.T., M.Eng.');
+insert into "dosen" ("id_dosen", "nama_dosen") values ('D007', 'Dr. Gunawan Setiadi');
+insert into "dosen" ("id_dosen", "nama_dosen") values ('D008', 'Hendra Kusuma, M.Cs.');
+insert into "dosen" ("id_dosen", "nama_dosen") values ('D009', 'Irfan Hakim, M.Kom.');
+insert into "dosen" ("id_dosen", "nama_dosen") values ('D010', 'Jamilah, S.Kom., M.T.');

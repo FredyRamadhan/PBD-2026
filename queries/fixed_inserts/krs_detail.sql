@@ -1,0 +1,10 @@
+insert into "krs_detail" ("nim", "tahun", "is_smt_genap", "kode_matkul", "nama_kelas") values ('M0521001', 2026, false, 'MK001', 'A');
+insert into "krs_detail" ("nim", "tahun", "is_smt_genap", "kode_matkul", "nama_kelas") values ('M0521002', 2026, false, 'MK002', 'A');
+insert into "krs_detail" ("nim", "tahun", "is_smt_genap", "kode_matkul", "nama_kelas") values ('M0521009', 2026, false, 'MK009', 'C');
+insert into "krs_detail" ("nim", "tahun", "is_smt_genap", "kode_matkul", "nama_kelas") values ('M0522003', 2026, true, 'MK003', 'B');
+insert into "krs_detail" ("nim", "tahun", "is_smt_genap", "kode_matkul", "nama_kelas") values ('M0522004', 2026, false, 'MK004', 'A');
+insert into "krs_detail" ("nim", "tahun", "is_smt_genap", "kode_matkul", "nama_kelas") values ('M0522010', 2026, true, 'MK010', 'A');
+insert into "krs_detail" ("nim", "tahun", "is_smt_genap", "kode_matkul", "nama_kelas") values ('M0523005', 2026, true, 'MK005', 'C');
+insert into "krs_detail" ("nim", "tahun", "is_smt_genap", "kode_matkul", "nama_kelas") values ('M0523006', 2026, true, 'MK006', 'A');
+insert into "krs_detail" ("nim", "tahun", "is_smt_genap", "kode_matkul", "nama_kelas") values ('M0524007', 2026, false, 'MK007', 'B');
+insert into "krs_detail" ("nim", "tahun", "is_smt_genap", "kode_matkul", "nama_kelas") values ('M0524008', 2026, true, 'MK008', 'A');

@@ -1,0 +1,10 @@
+insert into "kelas" ("kode_matkul", "nama_kelas", "id_dosen") values ('MK001', 'A', 'D001');
+insert into "kelas" ("kode_matkul", "nama_kelas", "id_dosen") values ('MK002', 'A', 'D002');
+insert into "kelas" ("kode_matkul", "nama_kelas", "id_dosen") values ('MK003', 'B', 'D003');
+insert into "kelas" ("kode_matkul", "nama_kelas", "id_dosen") values ('MK004', 'A', 'D004');
+insert into "kelas" ("kode_matkul", "nama_kelas", "id_dosen") values ('MK005', 'C', 'D005');
+insert into "kelas" ("kode_matkul", "nama_kelas", "id_dosen") values ('MK006', 'A', 'D006');
+insert into "kelas" ("kode_matkul", "nama_kelas", "id_dosen") values ('MK007', 'B', 'D007');
+insert into "kelas" ("kode_matkul", "nama_kelas", "id_dosen") values ('MK008', 'A', 'D008');
+insert into "kelas" ("kode_matkul", "nama_kelas", "id_dosen") values ('MK009', 'C', 'D009');
+insert into "kelas" ("kode_matkul", "nama_kelas", "id_dosen") values ('MK010', 'A', 'D010');

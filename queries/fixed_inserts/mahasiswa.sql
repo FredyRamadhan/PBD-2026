@@ -1,0 +1,10 @@
+insert into "mahasiswa" ("nim", "nama_mahasiswa", "prodi", "angkatan", "jml_sks_maks") values ('M0521001', 'Rafi Akmal', 'Informatika', 2025, 24);
+insert into "mahasiswa" ("nim", "nama_mahasiswa", "prodi", "angkatan", "jml_sks_maks") values ('M0521002', 'Abdillah Jundan Syauqi', 'Informatika', 2025, 24);
+insert into "mahasiswa" ("nim", "nama_mahasiswa", "prodi", "angkatan", "jml_sks_maks") values ('M0521009', 'Iwan False', 'Informatika', 2022, 22);
+insert into "mahasiswa" ("nim", "nama_mahasiswa", "prodi", "angkatan", "jml_sks_maks") values ('M0522003', 'Fredy Tri Ramadhan', 'Informatika', 2023, 24);
+insert into "mahasiswa" ("nim", "nama_mahasiswa", "prodi", "angkatan", "jml_sks_maks") values ('M0522004', 'Dewi Maharani', 'Sistem Informasi', 2022, 24);
+insert into "mahasiswa" ("nim", "nama_mahasiswa", "prodi", "angkatan", "jml_sks_maks") values ('M0522010', 'Joko Widodo', 'Sistem Informasi', 2022, 24);
+insert into "mahasiswa" ("nim", "nama_mahasiswa", "prodi", "angkatan", "jml_sks_maks") values ('M0523005', 'Eko Prasetyo', 'Ilmu Komputer', 2023, 20);
+insert into "mahasiswa" ("nim", "nama_mahasiswa", "prodi", "angkatan", "jml_sks_maks") values ('M0523006', 'Fajar Nugroho', 'Ilmu Komputer', 2023, 24);
+insert into "mahasiswa" ("nim", "nama_mahasiswa", "prodi", "angkatan", "jml_sks_maks") values ('M0524007', 'Gita Gutawa', 'Sains Data', 2024, 24);
+insert into "mahasiswa" ("nim", "nama_mahasiswa", "prodi", "angkatan", "jml_sks_maks") values ('M0524008', 'Hadi Sucipto', 'Sains Data', 2024, 24);

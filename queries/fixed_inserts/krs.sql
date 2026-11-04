@@ -1,0 +1,10 @@
+insert into "krs" ("nim", "tahun", "is_smt_genap", "is_validated", "date_created") values ('M0521001', 2026, false, true, '2026-10-09 11:54:26.923327');
+insert into "krs" ("nim", "tahun", "is_smt_genap", "is_validated", "date_created") values ('M0521002', 2026, false, true, '2026-10-09 11:54:26.923327');
+insert into "krs" ("nim", "tahun", "is_smt_genap", "is_validated", "date_created") values ('M0521009', 2026, false, false, '2026-10-09 11:54:26.923327');
+insert into "krs" ("nim", "tahun", "is_smt_genap", "is_validated", "date_created") values ('M0522003', 2026, true, true, '2026-10-09 11:54:26.923327');
+insert into "krs" ("nim", "tahun", "is_smt_genap", "is_validated", "date_created") values ('M0522004', 2026, false, true, '2026-10-09 11:54:26.923327');
+insert into "krs" ("nim", "tahun", "is_smt_genap", "is_validated", "date_created") values ('M0522010', 2026, true, true, '2026-10-09 11:54:26.923327');
+insert into "krs" ("nim", "tahun", "is_smt_genap", "is_validated", "date_created") values ('M0523005', 2026, true, false, '2026-10-09 11:54:26.923327');
+insert into "krs" ("nim", "tahun", "is_smt_genap", "is_validated", "date_created") values ('M0523006', 2026, true, true, '2026-10-09 11:54:26.923327');
+insert into "krs" ("nim", "tahun", "is_smt_genap", "is_validated", "date_created") values ('M0524007', 2026, false, true, '2026-10-09 11:54:26.923327');
+insert into "krs" ("nim", "tahun", "is_smt_genap", "is_validated", "date_created") values ('M0524008', 2026, true, false, '2026-10-09 11:54:26.923327');
