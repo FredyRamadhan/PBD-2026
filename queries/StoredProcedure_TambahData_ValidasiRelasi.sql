@@ -11,12 +11,13 @@ CREATE OR REPLACE PROCEDURE prcdr_tambah_mahasiswa(
 )
 LANGUAGE plpgsql AS $$
 BEGIN
-
+	-- Cek nilai input
     IF pr_jml_sks <= 0
 	THEN
     RAISE EXCEPTION 'Input tidak valid: Jumlah SKS maksimal harus lebih dari 0.';
     END IF;
-
+	
+ 	-- Menyimpan data
     INSERT INTO mahasiswa (nim, nama_mahasiswa, prodi, angkatan, jml_sks_maks)
     VALUES (pr_nim, pr_nama, pr_prodi, pr_angkatan, pr_jml_sks);
 
@@ -31,6 +32,8 @@ $$;
 CALL prcdr_tambah_mahasiswa('M0521010', 'Ahmad Dahlan', 'Informatika', 2026, 20);
 CALL prcdr_tambah_mahasiswa('M0521010', 'Budi Gunawan', 'Sistem Informasi', 2026, 20);
 
+SELECT * FROM mahasiswa;
+
 -- Rafi Akmal
 -- L0125124
 -- Nomor 2
@@ -43,14 +46,16 @@ CREATE OR REPLACE PROCEDURE prcdr_tambah_kelas(
 LANGUAGE plpgsql AS $$
 BEGIN
 
+-- Periksa ketersediaan referensi mata kuliah
 IF NOT EXISTS (SELECT 1 FROM mata_kuliah WHERE kode_matkul = pr_kode_matkul) THEN
 	RAISE EXCEPTION 'Gagal: Mata kuliah dengan kode % tidak ditemukan.', pr_kode_matkul;
 END IF;
-
+-- Periksa ketersediaan referensi dosen
 IF pr_id_dosen IS NOT NULL AND NOT EXISTS (SELECT 1 FROM dosen WHERE id_dosen = pr_id_dosen) THEN
     RAISE EXCEPTION 'Gagal: Dosen dengan ID % tidak ditemukan.', pr_id_dosen;
 END IF;
 
+-- Menyimpan data
 INSERT INTO kelas (kode_matkul, nama_kelas, id_dosen)
 VALUES (pr_kode_matkul, pr_nama_kelas, pr_id_dosen);
 
